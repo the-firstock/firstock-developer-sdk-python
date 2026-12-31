@@ -194,3 +194,24 @@ try:
     from firstock.ordersNReport.combinedHoldingsFirstock import combinedHoldings
 except Exception as error:
     print(error)
+
+try:
+    from firstock.reports.reportsFirstock import (
+        accountSummary,
+        finSummary,
+        ledger,
+        reportTradeBook,
+        holdingStatement,
+        positionStatement,
+        profitLoss,
+        taxProfitLoss,
+        globalReport,
+        dividends,
+        contractNotes,
+        contractNoteDownload,
+        externalLedger,
+        addExternalTrade,
+        deleteExternalTrade,
+    )
+except Exception as error:
+    print(error)
