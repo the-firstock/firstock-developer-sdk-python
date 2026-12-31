@@ -559,3 +559,41 @@ Refer to the Firstock Connect Documentation for the complete list of supported m
 ## [1.1.3] - 2026-01-31
 ### Changed
 - Minor version bump for compatibility updates.
+
+## Reports
+
+Login first. Dates use the `YYYY-MM-DD` format. Each report allows one request per minute and 8 per day (IST), per user. Optional arguments left out take the API default.
+
+```python
+from firstock import firstock
+
+userId = "{{userId}}"
+
+firstock.accountSummary(userId=userId, date="2026-04-01")
+firstock.finSummary(userId=userId, date="2026-04-01")
+
+firstock.ledger(userId=userId, fromDate="2026-04-01", toDate="2026-06-30",
+                dateType="effective", includeMargin=True, segment="ALL")
+# Named reportTradeBook because tradeBook is the order API
+firstock.reportTradeBook(userId=userId, fromDate="2026-04-01", toDate="2026-06-30", segment="All")
+
+firstock.holdingStatement(userId=userId, date="2026-04-01")
+firstock.positionStatement(userId=userId, date="2026-04-01")
+
+firstock.profitLoss(userId=userId, fromDate="2026-04-01", toDate="2026-06-30",
+                    segment="CM", type="absolute")
+firstock.taxProfitLoss(userId=userId, fromDate="2026-04-01", toDate="2026-06-30", segment="CM")
+
+firstock.globalReport(userId=userId, finYearStart="2025", finYearEnd="2026")
+firstock.dividends(userId=userId, finYearStart="2025", finYearEnd="2026")
+
+firstock.contractNotes(userId=userId, fromDate="2026-04-01", toDate="2026-06-30", page=1, limit=20)
+firstock.contractNoteDownload(userId=userId, documentName="{{documentName}}")
+
+firstock.externalLedger(userId=userId, fromDate="1900-01-01", toDate="2026-08-13")
+
+trade = dict(userId=userId, isin="INF194K01I60", date="2026-05-12",
+             quantity="9", rate="3355.45", tradeType="IPO", buySell="B")
+firstock.addExternalTrade(**trade)
+firstock.deleteExternalTrade(**trade)
+```
